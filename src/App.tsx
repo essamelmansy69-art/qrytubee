@@ -538,6 +538,18 @@ export default function App() {
   const iframeContainerRef = useRef<HTMLDivElement>(null);
   const t = TRANSLATIONS[locale];
 
+  // Load native ad banner script once container is mounted in DOM
+  useEffect(() => {
+    const scriptSrc = 'https://bicea.org/21/06b6cbcc4da7e0df1982dfc506e5b86c';
+    if (document.querySelector(`script[src="${scriptSrc}"]`)) return;
+    const script = document.createElement('script');
+    script.async = true;
+    script.setAttribute('fetchpriority', 'high');
+    script.setAttribute('data-cfasync', 'false');
+    script.src = scriptSrc;
+    document.body.appendChild(script);
+  }, []);
+
   // Apply theme class to HTML node
   useEffect(() => {
     const html = document.documentElement;
@@ -1210,6 +1222,11 @@ export default function App() {
         </div>
         </>
         )}
+
+        {/* Native Ad Container */}
+        <div className="w-full flex justify-center pt-2">
+          <div id="container-06b6cbcc4da7e0df1982dfc506e5b86c" className="w-full" />
+        </div>
       </main>
 
       {/* Modern Professional Game modal */}
